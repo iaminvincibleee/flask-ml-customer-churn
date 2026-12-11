@@ -22,9 +22,9 @@ docker build -t churn-api .
 docker run --rm -p 8000:8000 churn-api
 ```
 
-## Environments
+## Environments and CI
 
-`config/environments/{dev,sit,uat,prod}.yaml` contains non-secret model parameters. Override with `APP_ENV`; production mode disables Flask debug. `Dockerfile` runs as a non-root user.
+`config/environments/{dev,sit,uat,prod}.yaml` contains non-secret model parameters. Override with `APP_ENV`; production mode disables Flask debug. `Dockerfile` runs as a non-root user. GitHub Actions runs tests on pushes and pull requests and on alternate days through 10 Dec 2027; scheduled runs validate code only and do not generate commits or PRs.
 
 ## Disclaimer
 
